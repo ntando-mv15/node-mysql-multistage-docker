@@ -54,7 +54,7 @@ project-root/
 1. **Clone the project repository**
 
    ```bash
-   git clone <your-repo-url>
+   git clone https://github.com/ntando-mv15/node-mysql-multistage-docker.git
    cd docker-compose
    ```
 
