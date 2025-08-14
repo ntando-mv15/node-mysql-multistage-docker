@@ -1,0 +1,43 @@
+services: 
+  app:
+    build:
+      context: ../
+    container_name: todo-app
+    ports:
+      - "3000:3000"
+    environment:
+      - MYSQL_HOST=mysql-db
+      - MYSQL_USER=root
+      - MYSQL_PASSWORD=password123
+      - MYSQL_DB=appDB
+    depends_on:
+        db:
+          condition: service_healthy  # Start 'app' service only when 'db' service is HEALTHY, not just started
+    networks:
+      - todo-app-network
+
+  db:
+    image: mysql:8.4
+    container_name: mysql-db
+    ports:
+      - "3306:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=password123
+      - MYSQL_DATABASE=appDB 
+    volumes:
+      - mysql_data:/var/lib/mysql/
+    networks:
+      - todo-app-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${MYSQL_ROOT_PASSWORD}"]  
+      interval: 20s
+      timeout: 20s    
+      retries: 5   
+
+
+volumes:
+  mysql_data:
+
+networks:
+  todo-app-network:
+    driver: bridge

@@ -1,32 +1,95 @@
-PART 01: https://youtu.be/NNWwHS22JlY
-PART 02: https://youtu.be/M8VGUyA3SN8
-PART 03: https://youtu.be/mlMxC3PsnG8
+# Mutli-stage builds and Docker Compose with To-Do Node.js App and MySQL
 
-In this video, I preview Resume Project 01 about how to containerize and deploy a NodeJS App with a Backend MySQL DB using Docker Compose. 
+This project demonstrates Docker multi-stage builds by containerizing a To-Do Node.js application. The application and MySQL database are orchestrated using Docker Compose.
 
-Please watch all THREE (3) parts of the this project. 
+Features:
 
-What You'll Learn:
+- Multi-stage Dockerfile for optimized image size
+- Node.js backend with MySQL database integration
+- Web interface (HTML, CSS, JavaScript)
+- Docker health checks for reliable startup
+- Volume for database data persistence 
 
-PART 01: How to Containerize a NodeJS App using a Dockerfile (Multi-staged & Cache Layered) - https://youtu.be/NNWwHS22JlY
+---
 
-PART 02: How to attach a volume (MySQL Database) to the NodeJS App to  persist data - https://youtu.be/M8VGUyA3SN8
+## Project Overview
 
-PART 03: Deploy the multi-container architecture using Docker compose - https://youtu.be/mlMxC3PsnG8
+The aim of the project included:
+
+1. **Creating a Dockerfile** using a multi-stage build to containerize the application.
+2. **Using Docker Compose** to automate spinning up application and database containers, and manage service dependencies.
+
+### Architectural Diagram
+
+![](images/image.png)
+
+---
+
+## Project Structure
+
+```
+project-root/
+│
+├── Dockerfile               # Multi-stage build for Node.js app
+├── docker-compose/             
+│   ├── docker-compose.yml   # Compose file to define app & db services
+├── package.json             # App dependencies
+├── yarn.lock
+├── src/                     # App source code
+│   ├── index.js
+│   ├── persistence/
+│   ├── routes/
+│   ├── static/
+│   │   ├── index.html
+│   │   ├── styles.css
+│   │   └── script.js
+│   └── ...
+└── README.md                # Project documentation
+```
+
+---
+
+## Steps to Run
+
+1. **Clone the project repository**
+
+   ```bash
+   git clone <your-repo-url>
+   cd docker-compose
+   ```
+
+2. **Run with Docker Compose**
+
+   ```bash
+   docker compose up
+   ```
+
+   This will:
+
+   * Build and run the Node.js app container.
+   * Start the MySQL container.
+   * Ensure the app only starts after MySQL is ready (via healthcheck).
+
+---
+
+## Key Learnings
+
+1. Multi-stage builds help create **smaller, production-ready images** by separating build and runtime stages.
+2. `yarn install` installs all dependencies, including both devDependencies and production dependencies, thus making the image file bulky. To keep the image lightweight, best practice is to use `yarn install --production` in the final stage to install dependencies needed in production only. 
+3. The `depends_on` in Docker Compose only controls container start order; a **healthcheck** ensures the database is ready before the app connects.
+
+## Project Documentation
+
+To see decision-making steps and troubleshooting details, please find the **full project documentation** here.
+
+---
 
 
-Whether you're new to DevOos or looking to enhance your IT skills, this tutorial is perfect for you. By the end of the video, you'll have a fully functional NodeJS App with a Backend Database that you can use as a foundation for deploying your applications in real world.
 
-Don't forget to like, comment, and subscribe for more projects and tutorials! If you have any questions or need further clarification, drop a comment below.
 
-#docker #dockercompose #compose #nodejs #containers #CloudComputing #DevOps #mysql  
 
-Disclaimer: Video is made for educational purposes
 
-Follow Us:
 
-GitHub: https://github.com/iQuantC
 
-Instagram: https://www.instagram.com/iquantconsult/
 
-Happy coding! 🎉
+
